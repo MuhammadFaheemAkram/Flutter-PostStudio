@@ -1,0 +1,11 @@
+import { defineProject } from '../../lib/factories';
+import post01 from './post01';
+import post02 from './post02';
+import post03 from './post03';
+import post04 from './post04';
+import post05 from './post05';
+import post06 from './post06';
+import { momentumMeta } from './project';
+
+// Seven phases, five ideas of its own: six posts (see docs/CONCEPT_LEDGER.md).
+export const momentum = defineProject(momentumMeta, [post01, post02, post03, post04, post05, post06]);
