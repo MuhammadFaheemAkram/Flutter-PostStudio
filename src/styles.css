@@ -976,6 +976,36 @@
     @apply flex items-center gap-3 font-mono text-[19px] font-bold text-fl-ink2;
   }
 
+  /* ========================================================= seriesGrid */
+
+  .series-grid {
+    @apply grid gap-x-6;
+  }
+
+  .series-tile {
+    @apply relative border-t-[3px] border-fl-hair pb-5 pt-4;
+  }
+
+  .series-tile-on {
+    @apply border-fl-blue;
+  }
+
+  .series-number {
+    @apply font-mono text-[19px] font-bold text-fl-blue;
+  }
+
+  .series-tile-on .series-number {
+    @apply rounded bg-fl-skySoft px-2 py-0.5;
+  }
+
+  .series-name {
+    @apply mt-1 text-[25px] font-extrabold leading-tight text-fl-navy;
+  }
+
+  .series-concept {
+    @apply mt-1 text-[19px] font-semibold leading-snug text-fl-ink2;
+  }
+
   /* ====================================================== studio chrome */
 
   .studio-shell {

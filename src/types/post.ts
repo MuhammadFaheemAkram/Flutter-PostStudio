@@ -17,7 +17,8 @@ export type PostLayout =
   | 'sequence'
   | 'fork'
   | 'timeline'
-  | 'weekStrip';
+  | 'weekStrip'
+  | 'seriesGrid';
 
 /** Languages Prism is configured to highlight. */
 export type SupportedLanguage = 'dart' | 'yaml' | 'sql' | 'kotlin' | 'swift' | 'typescript';
@@ -259,6 +260,24 @@ export interface WeekStripLayoutData {
   note?: string;
 }
 
+/** One tile of a series map. */
+export interface SeriesItem {
+  /** e.g. "01". */
+  number: string;
+  name: string;
+  /** What it teaches, in a few words. */
+  concept: string;
+  highlighted?: boolean;
+}
+
+/** A whole series at a glance: numbered tiles on hairlines, row by row. */
+export interface SeriesGridLayoutData {
+  items: SeriesItem[];
+  /** Tiles per row (default 4). */
+  columns?: number;
+  note?: string;
+}
+
 /** Union of every layout's data shape. */
 export type AnyLayoutData =
   | ProjectHeroLayoutData
@@ -276,7 +295,8 @@ export type AnyLayoutData =
   | SequenceLayoutData
   | ForkLayoutData
   | TimelineLayoutData
-  | WeekStripLayoutData;
+  | WeekStripLayoutData
+  | SeriesGridLayoutData;
 
 /* -------------------------------------------------------------- post model */
 
@@ -315,7 +335,8 @@ export type PostContent =
   | BasePost<'sequence', SequenceLayoutData>
   | BasePost<'fork', ForkLayoutData>
   | BasePost<'timeline', TimelineLayoutData>
-  | BasePost<'weekStrip', WeekStripLayoutData>;
+  | BasePost<'weekStrip', WeekStripLayoutData>
+  | BasePost<'seriesGrid', SeriesGridLayoutData>;
 
 /** What a post file authors: content only. Its number comes from its position. */
 export type PostDraft = PostContent & {

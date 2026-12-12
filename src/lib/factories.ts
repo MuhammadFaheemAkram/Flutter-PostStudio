@@ -168,6 +168,13 @@ export function createDefaultLayoutData(layout: PostLayout): AnyLayoutData {
           },
         ],
       };
+    case 'seriesGrid':
+      return {
+        items: [
+          { number: '01', name: 'First app', concept: 'What it teaches' },
+          { number: '02', name: 'Second app', concept: 'What it teaches', highlighted: true },
+        ],
+      };
     default:
       return layout satisfies never;
   }

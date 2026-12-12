@@ -40,12 +40,21 @@ src/
   projects/
     index.ts               # the projects the studio shows
     _template/             # copy to start a project
+    motivation/            # Project 00: the 4-post trailer before Project 01
     movie-explorer/        # Project 01: 5 posts
     connect-hub/           # Project 02: 8 posts
     spend-wise/            # Project 03: 6 posts
     dev-journey/           # Project 04: 6 posts
     momentum/              # Project 05: 6 posts
     evently/               # Project 06: 6 posts
+    clean-starter/         # Project 07: 6 posts
+    modular-hub/           # Project 08: 7 posts
+    roam-ready/            # Project 09: 6 posts
+    track-lite/            # Project 10: 7 posts
+    flag-kit/              # Project 11: 7 posts
+    connect-hub-riverpod/  # Project 12: 6 posts
+    note-mind/             # Project 13: 5 posts
+    weather-now/           # Project 14: 4 posts
 docs/
   CONCEPT_LEDGER.md        # which project owns which concept (check before writing)
 ```
@@ -61,6 +70,7 @@ docs/
 | Category | Layout | What it draws |
 | --- | --- | --- |
 | Project | `projectHero` | What it is, the three editions on a rail (Android → iOS → **Flutter**), features, optional stack |
+| Project | `seriesGrid` | A whole series as numbered tiles on hairlines: each project's name and what it teaches |
 | Project | `pubspec` | The stack as an annotated `pubspec.yaml`: each package and why |
 | Architecture | `widgetTree` | Nested nodes joined by inspector-style connectors: folders, layers, routes, widgets |
 | Architecture | `pipeline` | A path down through the layers, and what comes back up on a dashed rail |

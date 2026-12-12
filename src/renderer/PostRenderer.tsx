@@ -19,6 +19,7 @@ import { ForkLayout } from '../layouts/ForkLayout';
 import { SequenceLayout } from '../layouts/SequenceLayout';
 import { TimelineLayout } from '../layouts/TimelineLayout';
 import { TruthTableLayout } from '../layouts/TruthTableLayout';
+import { SeriesGridLayout } from '../layouts/SeriesGridLayout';
 import { WeekStripLayout } from '../layouts/WeekStripLayout';
 import type { RenderablePost } from '../types/post';
 
@@ -56,6 +57,8 @@ function renderLayout(post: RenderablePost) {
       return <TimelineLayout data={post.layoutData} />;
     case 'weekStrip':
       return <WeekStripLayout data={post.layoutData} />;
+    case 'seriesGrid':
+      return <SeriesGridLayout data={post.layoutData} />;
     default:
       return post satisfies never;
   }

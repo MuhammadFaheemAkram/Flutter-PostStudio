@@ -25,6 +25,7 @@ export const LAYOUTS: LayoutInfo[] = [
   { id: 'fork', name: 'Fork', category: 'Engineering', description: 'An action, what happens at once, then the two ways it can end.' },
   { id: 'timeline', name: 'Timeline', category: 'Engineering', description: 'Versions, releases or milestones down a rail.' },
   { id: 'weekStrip', name: 'Week strip', category: 'Engineering', description: 'Rows of days (done, skipped, missed, not due) and a result per row.' },
+  { id: 'seriesGrid', name: 'Series map', category: 'Project', description: 'Every project of a series as numbered tiles: a name and what it teaches.' },
   { id: 'code', name: 'Code', category: 'Code', description: 'A snippet with marked lines and notes.' },
   { id: 'reflection', name: 'Reflection', category: 'Reflection', description: 'A statement, then the points behind it.' },
 ];
