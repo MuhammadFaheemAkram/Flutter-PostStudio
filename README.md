@@ -4,7 +4,12 @@ A type-safe React studio for designing and exporting the LinkedIn graphics of th
 
 - **Canvas:** 1080 px wide, at least 1350 tall (LinkedIn's 4:5), growing with the content. A meter under the canvas warns when a post runs taller than 4:5.
 - **Look:** light paper with a dot grid, Flutter navy ink, the two Flutter blues, a chevron mark. Content is drawn as **trees, rails and rules**, not boxed cards, so it reads differently from the dark Android and iOS editions at a glance. The takeaway sits at the bottom as a Dart `///` doc comment.
-- **Export:** one post, or a whole project, as 2× PNGs (2160 px wide).
+- **Two profiles:** the series is posted on the Android profile and the iOS profile. An **Android | iOS** switch at the top of the editor changes only the footer's byline:
+  - Android: Senior Mobile Developer | Tech Lead · faheem-flutter.vercel.app
+  - iOS: Senior iOS Developer | Tech Lead · faheem-ios.vercel.app
+
+  The posts themselves are shared, so their wording speaks to both audiences (the series comes after the Android *and* iOS editions).
+- **Export:** one post, or a whole project, for the selected profile or both, as 2× PNGs (2160 px wide).
 
 ---
 
@@ -28,7 +33,7 @@ npm run build
 
 ```
 src/
-  brand.ts                 # the byline, the series, the credentials line
+  brand.ts                 # the two profiles (role + link), the series, the credentials line
   tailwind.config.ts       # (root) the colour and type tokens
   types/post.ts            # the layout union + every layout's data shape
   lib/factories.ts         # defineProject(), definePost(), default data per layout
@@ -160,13 +165,15 @@ A question people can answer from experience? 👇
 
 ## Export
 
-- **Export this post (PNG)** → `flutter-<project>-post-NN.png`
-- **Export all N in <project>** → every post, rendered off-screen at full size.
-- Screenshot mode, for automation: `?screenshot=true&project=movie-explorer&post=3`
+- **Export this post · Android/iOS** → `flutter-<project>-post-NN-<profile>.png`, for the selected profile (with any unsaved edits).
+- **Both profiles** → the same post, once per profile.
+- **Export all N · Android/iOS** → every post in the project, rendered off-screen at full size.
+- **All, both profiles** → every post, once per profile.
+- Screenshot mode, for automation: `?screenshot=true&project=movie-explorer&post=3&profile=ios` (`profile` defaults to `android`).
 
 ## Re-skinning
 
-- Byline, series, credentials: `src/brand.ts`.
+- The profiles' bylines, the series, the credentials: `src/brand.ts`.
 - Colours and type: `tailwind.config.ts` (`fl.*` tokens). The canvas, connectors, markers and code theme all follow them.
 
 ---

@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { toBlob } from 'html-to-image';
+import { PROFILES, PROFILE_IDS, parseProfile, type Profile, type ProfileId } from './brand';
 import { CaptionPanel } from './components/CaptionPanel';
 import { HeightMeter } from './components/HeightMeter';
 import { EditorPanel } from './editor/EditorPanel';
@@ -17,9 +18,12 @@ function clonePost(post: RenderablePost): RenderablePost {
   return JSON.parse(JSON.stringify(post)) as RenderablePost;
 }
 
-function filenameFor(post: RenderablePost): string {
-  return `flutter-${post.project.id}-post-${padNumber(post.postNumber.current)}.png`;
+function filenameFor(post: RenderablePost, profile: ProfileId): string {
+  return `flutter-${post.project.id}-post-${padNumber(post.postNumber.current)}-${profile}.png`;
 }
+
+/** Lets the browser breathe between downloads, or it drops some. */
+const pause = () => new Promise((resolve) => window.setTimeout(resolve, 400));
 
 /**
  * Waits for two frames so layout and highlighting have settled. A timer is
@@ -69,13 +73,13 @@ function downloadBlob(blob: Blob, filename: string) {
 }
 
 /** Renders a post off-screen at full width and captures it. */
-async function renderPostToBlob(post: RenderablePost): Promise<Blob> {
+async function renderPostToBlob(post: RenderablePost, profile: Profile): Promise<Blob> {
   const container = document.createElement('div');
   Object.assign(container.style, { position: 'fixed', left: '-100000px', top: '0', width: '1080px' });
   document.body.appendChild(container);
   const root = createRoot(container);
   try {
-    root.render(<PostRenderer post={post} />);
+    root.render(<PostRenderer post={post} profile={profile} />);
     await document.fonts.ready;
     await nextPaint();
     const canvas = container.querySelector<HTMLElement>('.post-canvas');
@@ -99,7 +103,7 @@ function initialSelection(params: URLSearchParams) {
   if (postIndex < 0) {
     postIndex = 0;
   }
-  return { projectIndex, postIndex };
+  return { profile: parseProfile(params.get('profile')), projectIndex, postIndex };
 }
 
 function App() {
@@ -107,11 +111,22 @@ function App() {
   const screenshotMode = params.get('screenshot') === 'true';
   const initial = useMemo(() => initialSelection(params), [params]);
 
+  const [profileId, setProfileId] = useState<ProfileId>(initial.profile);
   const [projectIndex, setProjectIndex] = useState(initial.projectIndex);
   const [postIndex, setPostIndex] = useState(initial.postIndex);
   const [draft, setDraft] = useState(() => clonePost(projects[initial.projectIndex].posts[initial.postIndex]));
   const [exportStatus, setExportStatus] = useState('');
   const canvasRef = useRef<HTMLDivElement>(null);
+  const profile = PROFILES[profileId];
+
+  /** The same post, the other byline: edits are kept. */
+  const selectProfile = (next: ProfileId) => {
+    setProfileId(next);
+    setExportStatus('');
+    const url = new URL(window.location.href);
+    url.searchParams.set('profile', next);
+    window.history.replaceState(null, '', url);
+  };
 
   const select = (nextProject: number, nextPost: number) => {
     setProjectIndex(nextProject);
@@ -124,7 +139,8 @@ function App() {
     window.history.replaceState(null, '', url);
   };
 
-  const handleExport = async () => {
+  /** This post (with its edits), for one profile or both. */
+  const handleExport = async (profileIds: ProfileId[]) => {
     if (!canvasRef.current) {
       return;
     }
@@ -132,24 +148,40 @@ function App() {
     try {
       await document.fonts.ready;
       await nextPaint();
-      const filename = filenameFor(draft);
-      downloadBlob(await elementToBlob(canvasRef.current), filename);
-      setExportStatus(`Downloaded ${filename}`);
+      const names: string[] = [];
+      for (const id of profileIds) {
+        const blob =
+          id === profileId ? await elementToBlob(canvasRef.current) : await renderPostToBlob(draft, PROFILES[id]);
+        const filename = filenameFor(draft, id);
+        downloadBlob(blob, filename);
+        names.push(filename);
+        if (profileIds.length > 1) {
+          await pause();
+        }
+      }
+      setExportStatus(`Downloaded ${names.join(', ')}`);
     } catch (error) {
       console.error(error);
       setExportStatus('Export failed');
     }
   };
 
-  const handleExportAll = async () => {
+  /** Every post in the project (as written, without unsaved edits), for one profile or both. */
+  const handleExportAll = async (profileIds: ProfileId[]) => {
     const project = projects[projectIndex];
-    setExportStatus(`Exporting ${project.posts.length} posts…`);
+    const total = project.posts.length * profileIds.length;
+    let count = 0;
+    setExportStatus(`Exporting ${total} images…`);
     try {
-      for (const post of project.posts) {
-        downloadBlob(await renderPostToBlob(post), filenameFor(post));
-        await new Promise((resolve) => window.setTimeout(resolve, 400));
+      for (const id of profileIds) {
+        for (const post of project.posts) {
+          downloadBlob(await renderPostToBlob(post, PROFILES[id]), filenameFor(post, id));
+          count += 1;
+          setExportStatus(`Exporting… ${count} of ${total}`);
+          await pause();
+        }
       }
-      setExportStatus(`Downloaded ${project.posts.length} posts from ${project.meta.name}`);
+      setExportStatus(`Downloaded ${total} images from ${project.meta.name}`);
     } catch (error) {
       console.error(error);
       setExportStatus('Batch export failed');
@@ -159,7 +191,7 @@ function App() {
   if (screenshotMode) {
     return (
       <div className="screenshot-shell">
-        <PostRenderer ref={canvasRef} post={draft} />
+        <PostRenderer ref={canvasRef} post={draft} profile={profile} />
       </div>
     );
   }
@@ -178,13 +210,17 @@ function App() {
           setExportStatus('');
         }}
         onReset={() => select(projectIndex, postIndex)}
-        onExport={handleExport}
-        onExportAll={handleExportAll}
+        profileId={profileId}
+        onSelectProfile={selectProfile}
+        onExport={() => handleExport([profileId])}
+        onExportBoth={() => handleExport(PROFILE_IDS)}
+        onExportAll={() => handleExportAll([profileId])}
+        onExportAllBoth={() => handleExportAll(PROFILE_IDS)}
         exportStatus={exportStatus}
       />
       <div className="canvas-wrap">
         <div className="canvas-column">
-          <PostRenderer ref={canvasRef} post={draft} />
+          <PostRenderer ref={canvasRef} post={draft} profile={profile} />
           <HeightMeter target={canvasRef} />
           {draft.linkedInCaption ? <CaptionPanel text={draft.linkedInCaption} /> : null}
         </div>

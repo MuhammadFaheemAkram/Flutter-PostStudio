@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import { PROFILES, PROFILE_IDS, type ProfileId } from '../brand';
 import { createDefaultLayoutData, padNumber } from '../lib/factories';
 import { LAYOUTS, layoutInfo } from '../lib/layoutRegistry';
 import type { PostLayout, Project, RenderablePost } from '../types/post';
@@ -12,8 +13,12 @@ interface EditorPanelProps {
   onSelectPost: (index: number) => void;
   onPostChange: (post: RenderablePost) => void;
   onReset: () => void;
+  profileId: ProfileId;
+  onSelectProfile: (profile: ProfileId) => void;
   onExport: () => void;
+  onExportBoth: () => void;
   onExportAll: () => void;
+  onExportAllBoth: () => void;
   exportStatus: string;
 }
 
@@ -71,6 +76,27 @@ export function EditorPanel(props: EditorPanelProps) {
       </div>
 
       <section className="editor-section">
+        <div>
+          <span className="editor-label">Posting on</span>
+          <div className="profile-switch" role="radiogroup" aria-label="Profile">
+            {PROFILE_IDS.map((id) => (
+              <button
+                key={id}
+                type="button"
+                role="radio"
+                aria-checked={id === props.profileId}
+                className={`profile-option ${id === props.profileId ? 'profile-option-on' : ''}`}
+                onClick={() => props.onSelectProfile(id)}
+              >
+                {PROFILES[id].label}
+              </button>
+            ))}
+          </div>
+          <span className="editor-hint">
+            The same posts on both profiles; the byline changes: {PROFILES[props.profileId].role} ·{' '}
+            {PROFILES[props.profileId].website}
+          </span>
+        </div>
         <Field label="Project">
           <select
             className="editor-input"
@@ -167,12 +193,22 @@ export function EditorPanel(props: EditorPanelProps) {
       </section>
 
       <section className="editor-section editor-actions">
-        <button className="button-primary" type="button" onClick={props.onExport}>
-          Export this post (PNG)
-        </button>
-        <button className="button-secondary" type="button" onClick={props.onExportAll}>
-          Export all {project.posts.length} in {project.meta.name}
-        </button>
+        <div className="export-row">
+          <button className="button-primary" type="button" onClick={props.onExport}>
+            Export this post · {PROFILES[props.profileId].label}
+          </button>
+          <button className="button-secondary" type="button" onClick={props.onExportBoth}>
+            Both profiles
+          </button>
+        </div>
+        <div className="export-row">
+          <button className="button-secondary" type="button" onClick={props.onExportAll}>
+            Export all {project.posts.length} · {PROFILES[props.profileId].label}
+          </button>
+          <button className="button-secondary" type="button" onClick={props.onExportAllBoth}>
+            All, both profiles
+          </button>
+        </div>
         <button className="button-ghost" type="button" onClick={props.onReset}>
           Discard edits to this post
         </button>

@@ -47,7 +47,7 @@ So each package registers its own classes:
 
 Only one thing cares about the order: @preResolve. The preferences module reads the stored settings before the first frame, so it must be ready before anything that needs them.
 
-If you know Hilt, it's the same idea: a module per Gradle module, composed by the app. Here it's injectable's micro-packages.
+If you know Hilt, it's the same idea: a module per Gradle module, composed by the app. From Swift, picture each package handing its pieces to the app's one composition root. Here it's injectable's micro-packages.
 
 A feature exports exactly two things: its pages and its DI module. Nothing else leaves the package.
 

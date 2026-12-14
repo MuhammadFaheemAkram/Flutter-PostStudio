@@ -1107,6 +1107,23 @@
     @apply flex flex-col gap-2;
   }
 
+  .export-row {
+    @apply grid grid-cols-[1fr_auto] gap-2;
+  }
+
+  .profile-switch {
+    @apply mt-1 grid grid-cols-2 gap-1 rounded-lg border border-fl-hair bg-fl-paper p-1;
+  }
+
+  .profile-option {
+    @apply rounded-md px-2 py-2 text-[13px] font-bold text-fl-ink2 transition hover:text-fl-navy;
+  }
+
+  .profile-option-on {
+    @apply bg-white text-fl-blue;
+    box-shadow: 0 1px 2px rgba(4, 43, 89, 0.14);
+  }
+
   .button-primary {
     @apply rounded-lg bg-fl-blue px-4 py-3 text-sm font-bold text-white transition hover:bg-fl-navy;
   }

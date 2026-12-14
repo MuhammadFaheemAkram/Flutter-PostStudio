@@ -1,15 +1,15 @@
 import { definePost } from '../../lib/factories';
 
-// 1 — The announcement: Android is done, the Flutter edition starts.
+// 1 — The announcement: the Android and iOS series are done, the Flutter edition starts.
 export default definePost({
-  title: 'Android done. Flutter next.',
+  title: 'Android and iOS done. Flutter next.',
   highlightWord: 'Flutter next.',
   subtitle: 'The same 16 apps, built again from the same specs, in the framework I know best.',
   layout: 'projectHero',
   quote: 'Finishing a series is the best reason to start the next one.',
   layoutData: {
     description:
-      'Sixteen apps, from a movie browser to an analytics SDK. Same features and specs as the Android edition, a fake backend, one Flutter codebase for Android and iOS.',
+      'Sixteen apps, from a movie browser to an analytics SDK. Same features and specs as the Android and iOS editions, a fake backend, one Flutter codebase.',
     editions: [
       { platform: 'Android', stack: 'Kotlin · Compose' },
       { platform: 'iOS', stack: 'Swift · SwiftUI' },
@@ -26,11 +26,11 @@ export default definePost({
   },
   linkedInCaption: `🚀 Project 00 — Modern Flutter in Practice
 
-The Android series is done. Starting today: the Flutter edition.
+The Android and iOS series are done. Starting today: the Flutter edition.
 
-Over the past months I rebuilt 16 apps in Kotlin and Jetpack Compose and shared what I learned, one concept at a time. Thank you to everyone who read, commented and pushed back. It made the work better.
+Over the past months I built 16 apps twice, in Kotlin with Jetpack Compose and in Swift with SwiftUI, and shared what I learned, one concept at a time. Thank you to everyone who read, commented and pushed back. It made the work better.
 
-Now the same 16 apps, from the same specs, in Flutter.
+Now the same 16 apps, from the same specs, in a third framework: Flutter.
 
 Same features. Same fake backend. Same rules: a budget still has to add up, a streak still has to survive a rest day, a ticket still needs the server's yes. What changes is the framework, and that's exactly what makes it interesting.
 
@@ -45,7 +45,7 @@ Before the first app, three short posts: why rebuild apps I've already built, wh
 
 Project 01 starts right after.
 
-🔗 The Android series and all repos: link in the first comment.
+🔗 The Android and iOS series, and all repos: link in the first comment.
 
 Which of the 16 apps are you most curious to see in Flutter? 👇
 

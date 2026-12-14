@@ -1,4 +1,5 @@
 import { forwardRef } from 'react';
+import type { Profile } from '../brand';
 import { ChevronMark } from '../components/ChevronMark';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
@@ -68,8 +69,8 @@ function renderLayout(post: RenderablePost) {
  * One post, framed the same way every time: header, title, the layout, the
  * takeaway, footer. 1080px wide; the height follows the content.
  */
-export const PostRenderer = forwardRef<HTMLDivElement, { post: RenderablePost }>(function PostRenderer(
-  { post },
+export const PostRenderer = forwardRef<HTMLDivElement, { post: RenderablePost; profile: Profile }>(function PostRenderer(
+  { post, profile },
   ref,
 ) {
   const accessibleTitle = post.title.replace(/\s+/g, ' ').trim();
@@ -86,7 +87,7 @@ export const PostRenderer = forwardRef<HTMLDivElement, { post: RenderablePost }>
       <section className="post-center">{renderLayout(post)}</section>
 
       <QuoteComment quote={post.quote} />
-      <Footer postNumber={post.postNumber} />
+      <Footer postNumber={post.postNumber} profile={profile} />
     </main>
   );
 });
